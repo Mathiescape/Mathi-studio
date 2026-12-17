@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mathi Studio</title>
+<meta name="claude:search" content="Application personnelle pour piloter les réseaux sociaux de Travaux & Environnement : tableau de bord, planning des publications, idées et scripts, adaptation des textes à LinkedIn, Facebook et Instagram, veille concurrentielle, formats gagnants, banque de médias et ressources libres de droits. Esthétique rose poudré et doré, utilisable sur ordinateur et téléphone. Autres noms : planificateur de posts, kanban de contenus, tableau de bord réseaux sociaux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +13,6 @@
   --plum:#3B2F33; --gris:#8C7F83; --vert:#94C11F; --line:#EFE2DE;
   --radius:18px;
 }
-[hidden]{display:none !important}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:Montserrat,system-ui,sans-serif;color:var(--plum);background:var(--creme);font-size:15px;line-height:1.5;min-height:100vh}
@@ -23,18 +23,13 @@ input,select,textarea{font:inherit;color:var(--plum);width:100%;padding:11px 12p
 textarea{min-height:110px;resize:vertical}
 label{display:block;font-size:12px;font-weight:600;letter-spacing:.3px;color:var(--gris);margin:10px 0 5px;text-transform:uppercase}
 
-/* Connexion */
-#loginView{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,var(--rose) 0%,#F3DDD6 60%,#F6EBDD 100%)}
-.login{background:#fff;border-radius:var(--radius);padding:26px;width:100%;max-width:380px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(59,47,51,.08)}
-.login .lockup{align-items:center;margin:0 0 16px}
-.login p.msg{font-size:13px;color:var(--gris);margin:6px 0 0}
-.login p.err{font-size:13px;color:#8A3B22;margin:8px 0 0}
-.login .row{margin-top:14px}
-.login button{width:100%}
-
 /* En-tête */
 header{background:linear-gradient(135deg,var(--rose) 0%,#F3DDD6 60%,#F6EBDD 100%);padding:20px 22px 0}
 .head-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.head-top p{margin:4px 0 0;color:var(--plum);opacity:.8;font-size:14px}
+.lockup{display:flex;flex-direction:column;align-items:flex-end;margin-top:6px;font-family:Montserrat,sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.32em;color:var(--plum);line-height:1.35}
+.lockup span:first-child{font-size:13px}
+.lockup span:last-child{font-size:17px;font-weight:400;letter-spacing:.24em}
 header h1{font-size:34px;letter-spacing:.3px}
 .net{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:4px 10px 4px 4px;border-radius:999px;color:#fff;white-space:nowrap}
 .net i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.25);font-style:normal;font-size:10px;font-weight:800}
@@ -44,11 +39,8 @@ header h1{font-size:34px;letter-spacing:.3px}
 header h1.brand{font-family:Montserrat,sans-serif;font-weight:300;font-size:26px;letter-spacing:.42em;text-transform:uppercase;display:flex;align-items:center;flex-wrap:wrap;margin:4px 0}
 header h1.brand .lam{width:.78em;height:.78em;margin:0 .14em 0 .02em;flex:0 0 auto}
 header h1.brand em{font-style:normal;font-size:.56em;letter-spacing:.42em;margin-left:.9em;opacity:.8}
-.lockup{display:flex;flex-direction:column;align-items:flex-end;margin-top:6px;font-family:Montserrat,sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.32em;color:var(--plum);line-height:1.35}
-.lockup span:first-child{font-size:13px}
-.lockup span:last-child{font-size:17px;font-weight:400;letter-spacing:.24em}
-.head-right{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .brands{display:flex;gap:12px;align-items:center}
+.head-right{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .brand-btn{width:56px;height:56px;border-radius:50%;border:3px solid transparent;padding:0;background:#fff;box-shadow:0 2px 8px rgba(59,47,51,.15);overflow:hidden;cursor:pointer;flex:0 0 auto}
 .brand-btn img{width:100%;height:100%;object-fit:cover;display:block}
 .brand-btn.on{border-color:var(--or)}
@@ -56,7 +48,6 @@ header h1.brand em{font-style:normal;font-size:.56em;letter-spacing:.42em;margin
 .nav::-webkit-scrollbar{display:none}
 .nav button{flex:0 0 auto;background:transparent;border:0;padding:12px 14px;font-weight:600;font-size:13px;color:var(--plum);opacity:.7;border-bottom:3px solid transparent;border-radius:0}
 .nav button.on{opacity:1;border-bottom-color:var(--or)}
-.logout{background:transparent;border:0;font-size:12px;color:var(--gris);text-decoration:underline;padding:4px 0}
 
 main{padding:20px 22px 60px;max-width:1200px;margin:0 auto}
 section{display:none} section.on{display:block}
@@ -67,8 +58,6 @@ section{display:none} section.on{display:block}
 .stat b{display:block;font-family:"Playfair Display",serif;font-size:30px;color:var(--or)}
 .stat span{font-size:12px;color:var(--gris);text-transform:uppercase;letter-spacing:.4px}
 .stat.link,.post.link{cursor:pointer}
-.readonly .btn,.readonly .logout{display:none}
-.readonly::before{content:"Lecture seule : les modifications ne sont pas enregistrées";display:block;background:#FCE9E1;color:#8A3B22;font-size:12px;font-weight:600;text-align:center;padding:8px 12px}
 .stat.link:hover{border-color:var(--or)}
 
 .btn{background:var(--plum);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:600;font-size:13px}
@@ -122,14 +111,6 @@ select.mini{width:auto;padding:6px 10px;font-size:12px;border-radius:999px}
 .fmt ul{margin:8px 0 0;padding-left:18px;font-size:13px}
 .fmt li{margin-bottom:4px}
 
-.pv{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;max-width:360px}
-.pv-head{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:12px;font-weight:600}
-.pv-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--or));flex:0 0 auto}
-.pv-img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--creme)}
-.pv-ph{width:100%;aspect-ratio:1/1;display:grid;place-items:center;background:var(--creme);color:var(--gris);font-size:12px;text-align:center;padding:12px}
-.pv-txt{padding:10px 12px;font-size:13px;white-space:pre-wrap;word-break:break-word;max-height:9em;overflow:hidden}
-.thumb{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
-
 .modal-bg{position:fixed;inset:0;background:rgba(59,47,51,.35);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto;z-index:50}
 .modal-bg.open{display:flex}
 .modal{background:var(--creme);border-radius:22px;padding:22px;width:100%;max-width:640px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
@@ -137,6 +118,14 @@ select.mini{width:auto;padding:6px 10px;font-size:12px;border-radius:999px}
 .checks{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .checks label{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;margin:0;text-transform:none;font-size:13px;color:var(--plum);font-weight:600;letter-spacing:0;cursor:pointer}
 .checks input{width:auto;margin:0}
+
+.pv{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;max-width:360px}
+.pv-head{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:12px;font-weight:600}
+.pv-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--or));flex:0 0 auto}
+.pv-img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--creme)}
+.pv-ph{width:100%;aspect-ratio:1/1;display:grid;place-items:center;background:var(--creme);color:var(--gris);font-size:12px;text-align:center;padding:12px}
+.pv-txt{padding:10px 12px;font-size:13px;white-space:pre-wrap;word-break:break-word;max-height:9em;overflow:hidden}
+.thumb{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 
 @media (max-width:720px){
   .grid{grid-template-columns:1fr !important}
@@ -154,24 +143,6 @@ select.mini{width:auto;padding:6px 10px;font-size:12px;border-radius:999px}
 </style>
 </head>
 <body>
-
-<!-- ÉCRAN DE CONNEXION -->
-<div id="loginView" hidden>
-  <div class="login">
-    <div class="lockup"><span>Mathi</span><span>Studio</span></div>
-    <div id="loginForm">
-      <label for="lEmail">Adresse e-mail</label>
-      <input id="lEmail" type="email" autocomplete="username" placeholder="votre@adresse.fr">
-      <label for="lPass">Mot de passe</label>
-      <input id="lPass" type="password" autocomplete="current-password">
-      <div class="row"><button class="btn" id="btnLogin">Se connecter</button></div>
-      <p class="err" id="lErr"></p>
-    </div>
-  </div>
-</div>
-
-<!-- APPLICATION -->
-<div id="app" hidden>
 
 <header>
   <div class="head-top">
@@ -199,8 +170,9 @@ select.mini{width:auto;padding:6px 10px;font-size:12px;border-radius:999px}
   </nav>
 </header>
 
-<main id="mainTE">
+<main>
 
+<!-- TABLEAU DE BORD -->
 <section id="tab-dash" class="on">
   <div class="stats" id="stats"></div>
   <div class="grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
@@ -215,6 +187,7 @@ select.mini{width:auto;padding:6px 10px;font-size:12px;border-radius:999px}
   </div>
 </section>
 
+<!-- PLANNING -->
 <section id="tab-plan">
   <div class="card">
     <div class="row" style="margin-bottom:10px">
@@ -227,10 +200,12 @@ select.mini{width:auto;padding:6px 10px;font-size:12px;border-radius:999px}
   </div>
 </section>
 
+<!-- IDÉES -->
 <section id="tab-idees">
   <div class="board" id="board"></div>
 </section>
 
+<!-- ANTICIPATION -->
 <section id="tab-anticip">
   <p style="color:var(--gris);font-size:13px;margin:0 0 14px">Ce qu'il faut faire pour prendre de l'avance, et ce qu'il faut surveiller chaque semaine ou chaque mois.</p>
   <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
@@ -245,15 +220,18 @@ select.mini{width:auto;padding:6px 10px;font-size:12px;border-radius:999px}
   </div>
 </section>
 
+<!-- VEILLE -->
 <section id="tab-veille">
   <p style="color:var(--gris);font-size:13px;margin:0 0 14px">Une fiche par concurrent, à compléter après chaque observation. Les données de départ viennent de recherches en ligne et doivent être vérifiées.</p>
   <div class="comp" id="compList"></div>
 </section>
 
+<!-- FORMATS -->
 <section id="tab-formats">
   <div class="grid" id="formatsList"></div>
 </section>
 
+<!-- MÉDIAS -->
 <section id="tab-medias">
   <div class="card">
     <div class="row" style="margin-bottom:10px">
@@ -267,6 +245,7 @@ select.mini{width:auto;padding:6px 10px;font-size:12px;border-radius:999px}
   </div>
 </section>
 
+<!-- RESSOURCES -->
 <section id="tab-res">
   <div class="res">
     <div class="card"><h3>Unsplash</h3><p>Photos libres de droits, bibliothèque très large. Licence gratuite avec des conditions précises, à relire sur le site avant usage.</p><p><a href="https://unsplash.com" target="_blank" rel="noopener">unsplash.com</a></p></div>
@@ -277,9 +256,9 @@ select.mini{width:auto;padding:6px 10px;font-size:12px;border-radius:999px}
 </section>
 
 </main>
+<main id="escapeView" style="display:none"><div class="card"><h2>MathiEscape</h2><p style="color:var(--gris)">L'espace MathiEscape sera construit demain : planning, concurrents et veille propres à cette marque. Ses données resteront séparées de celles de Travaux & Environnement.</p></div></main>
 
-<main id="escapeView" hidden><div class="card"><h2>MathiEscape</h2><p style="color:var(--gris)">L'espace MathiEscape sera construit prochainement : planning, concurrents et veille propres à cette marque. Ses données resteront séparées de celles de Travaux & Environnement.</p></div></main>
-
+<!-- MODAL POST -->
 <div class="modal-bg" id="modal">
   <div class="modal">
     <div class="row" style="margin-bottom:6px"><h2 id="mTitle" style="margin:0">Nouvelle publication</h2><span class="spacer"></span><button class="btn ghost small" id="mClose">Fermer</button></div>
@@ -318,19 +297,7 @@ select.mini{width:auto;padding:6px 10px;font-size:12px;border-radius:999px}
   </div>
 </div>
 
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="visuels.js"></script>
 <script>
-/* Connexion à la base Supabase (clé publique : protégée par RLS) */
-const SUPABASE_URL = "https://qkkhhpymoltyzyhdjsik.supabase.co";
-const SUPABASE_KEY = "sb_publishable_LkErxQdZ_urYYePJJO5yGw_hG_qF16_";
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let USER = null;
-/* Espace partagé : propriétaire des données et mode lecture seule pour les autres comptes */
-const OWNER_ID = "00736a68-6831-423e-a3d8-67918bd61532";
-let READONLY = false;
 const KEY = "te-studio-v2";
 const RUB = {"en-action":"En action","recrutement":"Recrutement","evenement":"Événement","materiel":"Matériel"};
 const STATUTS = {"idee":"Idée","script":"Script","pret":"Prêt","programme":"Programmé","publie":"Publié"};
@@ -339,6 +306,7 @@ const MEDIA_TYPES = {"photo":"Photo","video":"Vidéo"};
 function visuelKey(p){ return p.date+"|"+p.heure; }
 function visuelOf(p){ return p.img || ((window.VISUELS||{})[visuelKey(p)]) || ""; }
 
+const today = new Date();
 function iso(d){ const x=new Date(d); return x.toISOString().slice(0,10); }
 function addDays(n){ const d=new Date(); d.setDate(d.getDate()+n); return iso(d); }
 
@@ -381,71 +349,48 @@ const SEED = {
   ]
 };
 
-let S = loadLocal();
+let S = load();
 let tab = "dash";
 let planFilter = "tous";
 let mediaFilter = "tous";
 let editId = null;
 let pReso = "linkedin";
 let pImg = "";
-let brand = "te";
 
-function withDefaults(d){ d.veille=d.veille||SEED.veille; d.actions=d.actions||SEED.actions; d.posts=d.posts||[]; d.comp=d.comp||SEED.comp; d.media=d.media||[]; return d; }
-function loadLocal(){
-  try{ const r=localStorage.getItem(KEY); if(r) return withDefaults(JSON.parse(r)); }catch(e){}
+let DB = null;
+function load(){
+  try{ const r=localStorage.getItem(KEY); if(r){ const d=JSON.parse(r); d.veille=d.veille||SEED.veille; d.actions=d.actions||SEED.actions; return d; } }catch(e){}
   return JSON.parse(JSON.stringify(SEED));
 }
 function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
-  if(USER && !READONLY){
-    sb.from("studio").upsert({user_id:USER.id, data:S, updated_at:new Date().toISOString()}).then(({error})=>{ if(error) console.warn("Sauvegarde impossible", error.message); });
-  }
+  if(DB){ DB.doc("studio/main").set(JSON.parse(JSON.stringify(S))).catch(()=>{}); }
 }
-async function loadRemote(){
-  if(!USER) return;
-  const {data, error} = await sb.from("studio").select("data").eq("user_id", OWNER_ID).maybeSingle();
-  if(error){ console.warn("Chargement impossible", error.message); return; }
-  if(data && data.data && Object.keys(data.data).length){
-    S = withDefaults(data.data);
-    try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
-    render();
-  } else {
-    save();
-  }
+async function connect(){
+  try{
+    DB = await window.claude.use("db");
+    if(!DB) return;
+    const snap = await DB.doc("studio/main").get();
+    if(snap.exists && !(snap.metadata && snap.metadata.fromCache)){
+      S = snap.data(); S.veille=S.veille||SEED.veille; S.actions=S.actions||SEED.actions;
+      try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+      render();
+    }
+  }catch(e){ DB = null; }
 }
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtDate(d){ if(!d) return "Sans date"; const x=new Date(d+"T00:00"); return x.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"}); }
+function uid(){ return "x"+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 
-/* Connexion */
-function showLogin(){
-  document.getElementById("app").hidden = true;
-  document.getElementById("loginView").hidden = false;
-}
-function showApp(){
-  document.getElementById("loginView").hidden = true;
-  document.getElementById("app").hidden = false;
-  READONLY = !!USER && USER.id !== OWNER_ID;
-  document.body.classList.toggle("readonly", READONLY);
+/* Navigation */
+function show(t){
+  tab=t;
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id==="tab-"+t));
   render();
 }
-document.getElementById("btnLogin").onclick = async()=>{
-  const email=document.getElementById("lEmail").value.trim();
-  const pass=document.getElementById("lPass").value;
-  const err=document.getElementById("lErr");
-  err.textContent="";
-  if(!email||!pass){ err.textContent="Saisis ton adresse e-mail et ton mot de passe."; return; }
-  const {error} = await sb.auth.signInWithPassword({email, password:pass});
-  if(error){ err.textContent="Connexion impossible : vérifie tes identifiants."; }
-};
-document.getElementById("lPass").addEventListener("keydown", e=>{ if(e.key==="Enter") document.getElementById("btnLogin").click(); });
-
-async function startSession(){
-  const {data:{session}} = await sb.auth.getSession();
-  if(session){ USER=session.user; showApp(); loadRemote(); }
-  else { showLogin(); }
-  sb.auth.onAuthStateChange((_event, s)=>{
-    USER = s ? s.user : null;
-    if(USER){ showApp(); loadRemote(); } else { showLogin(); }
-  });
-}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+document.getElementById("stats").onclick=e=>{ const el=e.target.closest("[data-go]"); if(!el) return; if(el.dataset.go==="medias"){ show("medias"); } else if(el.dataset.go==="idees"){ show("idees"); } else { planFilter=el.dataset.go; show("plan"); } };
 
 /* Aides de date (heure locale) */
 function localDay(n){ const d=new Date(); d.setDate(d.getDate()+n); return d.toLocaleDateString("sv-SE"); }
@@ -469,33 +414,6 @@ function matchPlan(p){
   if(planFilter==="semaine") return !!p.date && p.date>=localDay(0) && p.date<=localDay(7);
   return p.statut===planFilter;
 }
-
-function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function fmtDate(d){ if(!d) return "Sans date"; const x=new Date(d+"T00:00"); return x.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"}); }
-function uid(){ return "x"+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
-
-/* Navigation */
-function show(t){
-  tab=t;
-  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
-  document.querySelectorAll("#mainTE section").forEach(s=>s.classList.toggle("on",s.id==="tab-"+t));
-  render();
-}
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
-document.getElementById("stats").onclick=e=>{ const el=e.target.closest("[data-go]"); if(!el) return; if(el.dataset.go==="medias"){ show("medias"); } else if(el.dataset.go==="idees"){ show("idees"); } else { planFilter=el.dataset.go; show("plan"); } };
-
-function setBrand(b){
-  brand=b;
-  document.querySelectorAll(".brand-btn").forEach(x=>x.classList.toggle("on",x.dataset.brand===b));
-  const esc_=b==="escape";
-  document.getElementById("mainTE").hidden = esc_;
-  document.getElementById("escapeView").hidden = !esc_;
-  document.getElementById("nav").hidden = esc_;
-  document.getElementById("btnNew").hidden = esc_;
-  document.getElementById("brandName").textContent = esc_?"ESCAPE":"STUDIO";
-  document.getElementById("lockup").hidden = esc_;
-}
-document.querySelectorAll(".brand-btn").forEach(x=>x.onclick=()=>setBrand(x.dataset.brand));
 
 /* Tableau de bord */
 function renderDash(){
@@ -542,7 +460,7 @@ function renderPlan(){
       </div>
     </div>`).join("") : `<p style="color:var(--gris)">Rien à afficher pour ce filtre.</p>`;
   document.querySelectorAll("[data-st]").forEach(s=>s.onchange=()=>{const p=S.posts.find(x=>x.id===s.dataset.st);p.statut=s.value;save();render();});
-  document.querySelectorAll("#planList [data-open]").forEach(b=>b.onclick=()=>openPost(b.dataset.open));
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openPost(b.dataset.open));
 }
 
 /* Idées (tableau par statut) */
@@ -655,10 +573,6 @@ document.getElementById("pCopy").onclick=async()=>{
   setTimeout(()=>document.getElementById("pCopied").textContent="",2000);
 };
 document.querySelectorAll("#pReseaux input").forEach(i=>i.onchange=()=>{ saveDraftField(); renderTabs(); });
-document.getElementById("btnNew").onclick=()=>openPost(null);
-document.getElementById("mClose").onclick=()=>document.getElementById("modal").classList.remove("open");
-document.getElementById("modal").onclick=e=>{ if(e.target.id==="modal") e.target.classList.remove("open"); };
-
 function renderPreview(){
   const box=document.getElementById("pPreview");
   const txt=document.getElementById("pTexte").value||"";
@@ -677,6 +591,9 @@ function fileToVisual(file){
 document.getElementById("pFile").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ pImg=await fileToVisual(f); renderPreview(); }catch(err){ alert("Image illisible"); } };
 document.getElementById("pFileClear").onclick=()=>{ pImg=""; document.getElementById("pFile").value=""; renderPreview(); };
 
+document.getElementById("btnNew").onclick=()=>openPost(null);
+document.getElementById("mClose").onclick=()=>document.getElementById("modal").classList.remove("open");
+document.getElementById("modal").onclick=e=>{ if(e.target.id==="modal") e.target.classList.remove("open"); };
 document.getElementById("pSave").onclick=()=>{
   saveDraftField();
   const titre=document.getElementById("pTitre").value.trim();
@@ -703,7 +620,6 @@ function renderAnticip(){
   vl.innerHTML = S.veille.map(v=>`<div class="post" style="grid-template-columns:1fr auto"><div><h3 style="font-size:15px">${esc(v.sujet)}</h3><div class="chips"><span class="pill">${esc(v.frequence)}</span><span class="pill">Vérifié : ${esc(v.dernier||"jamais")}</span></div><p style="font-size:13px;margin:6px 0 0"><b>Source :</b> ${esc(v.source)}</p><p style="font-size:13px;margin:4px 0 0;color:var(--gris)"><b>Action :</b> ${esc(v.action)}</p></div><div class="actions"><button class="btn ghost small" data-vchk="${v.id}">Vérifié aujourd'hui</button></div></div>`).join("");
   vl.querySelectorAll("[data-vchk]").forEach(b=>b.onclick=()=>{const v=S.veille.find(x=>x.id===b.dataset.vchk);v.dernier=iso(new Date());save();render();});
 }
-
 const CAL=[
 ["2026-12-11","18:00","evenement","programme","instagram,facebook","Le mot : « La semaine est dans la boîte. Bon week-end ! »","Story_11dec_Bon_week-end"],
 ["2026-12-14","06:45","evenement","programme","instagram,facebook","Le mot : « Lundi : on s'équipe, on s'organise, on y va ! »","Story_14dec_Le_mot_Lundi"],
@@ -720,6 +636,86 @@ const CAL=[
 ["2027-01-01","00:00","evenement","programme","instagram,facebook","Le mot : « 2027 : nouvelles pousses, mêmes racines. Bonne année ! »","Story_1jan_Bonne_annee_2027"],
 ["2027-01-01","11:00","evenement","pret","instagram,facebook,linkedin","Bonne année 2027 ! Santé, sécurité et beaux chantiers à tous","2027-01-01 Vendredi 11h - Post - Bonne année 2027"],
 ["2027-01-04","09:00","evenement","idee","linkedin,facebook,instagram","Vœux 2027 : toute l'équipe sur une photo, merci pour 2026","Photo de groupe en tenue, EPI ; accord de chacun"],
-["2027-01-04","08:00","evenement","pret","instagram,facebook","Le mot : « Les tronçonneuses sont 
-
-[truncated to 50000 chars]
+["2027-01-04","08:00","evenement","pret","instagram,facebook","Le mot : « Les tronçonneuses sont affûtées : c'est la reprise ! »","Story_4jan_Reprise"],
+["2027-01-06","09:00","materiel","idee","instagram,facebook","Ici, ta machine porte ton nom : 30 secondes dans la cabine du Jarraff","Reel vue cabine, vidéo du conducteur"],
+["2027-01-06","08:00","evenement","pret","instagram,facebook","Le mot : « Le froid pique, l'équipe aussi : on avance ! »","Le_mot_Froid"],
+["2027-01-07","09:00","en-action","idee","linkedin,facebook","Tempête ? Nos équipes interviennent en urgence, à la demande, dans des délais très courts","Photo d'intervention après tempête ; client cité avec accord"],
+["2027-01-08","09:00","recrutement","idee","facebook,instagram","On recrute : conducteur de Chaptrack CT 282 ou de Jarraff, ta machine t'attend","Visuel On recrute + story ; fourchette de salaire"],
+["2027-01-08","17:00","en-action","pret","instagram,facebook","Le mot : « Un chantier propre, c'est un chantier bien fini. »","Le_mot_Chantier_propre"],
+["2027-01-11","09:00","en-action","idee","linkedin","Chantier sous ligne : jour 1, l'équipe est en place","Photo démarrage ; accord du client"],
+["2027-01-11","08:00","en-action","pret","instagram,facebook","Le mot : « Là-haut comme en bas : la sécurité d'abord. »","Le_mot_Securite_en_hauteur"],
+["2027-01-13","09:00","materiel","idee","instagram,facebook","Dans les coulisses de l'atelier : une révision avant la saison","Vidéo à l'atelier avec le mécanicien"],
+["2027-01-13","08:00","evenement","pret","instagram,facebook","Le mot : « Mi-janvier : le bois s'empile, les chantiers avancent ! »","Le_mot_13jan"],
+["2027-01-14","09:00","evenement","idee","facebook,instagram,linkedin","Portrait : notre chef d'équipe, son parcours en une phrase","Photo portrait, citation, droit à l'image"],
+["2027-01-15","09:00","recrutement","idee","facebook,instagram","Bûcheron ou élagueur-grimpeur ? Du matériel à la hauteur de ton savoir-faire","Visuel On recrute + story"],
+["2027-01-15","17:00","evenement","pret","instagram,facebook","Le mot : « Belle semaine à tous. Bon week-end, reposez-vous bien ! »","Le_mot_15jan"],
+["2027-01-18","09:00","en-action","idee","linkedin","Chantier sous ligne : à mi-parcours, où en est-on ?","3 photos d'avancement (suivi 2/3)"],
+["2027-01-18","08:00","evenement","pret","instagram,facebook","Le mot : « Lundi : on coupe court aux excuses, on y va ! »","Le_mot_18jan"],
+["2027-01-20","09:00","materiel","idee","instagram,facebook,linkedin","Chaptrack CT 282 grue ou Jarraff : quelle machine pour quel chantier ?","Photo de chaque machine au travail"],
+["2027-01-20","08:00","evenement","pret","instagram,facebook","Le mot : « Brouillard ou pas, on garde le cap. »","Le_mot_20jan"],
+["2027-01-21","09:00","en-action","idee","linkedin,instagram","Sous une ligne électrique : les distances que nos équipes respectent","Schéma des distances validé par le QSE"],
+["2027-01-22","09:00","recrutement","idee","instagram,facebook","Pas de diplôme ? On te forme","Vidéo d'un apprenti ou d'un salarié"],
+["2027-01-22","17:00","evenement","pret","instagram,facebook","Le mot : « Chaque souche raconte un chantier bien mené. Bon week-end ! »","Le_mot_22jan"],
+["2027-01-25","09:00","en-action","idee","linkedin,facebook","Avant / après : ligne dégagée, délai tenu","Photo avant et après, même cadrage"],
+["2027-01-25","08:00","en-action","pret","instagram,facebook","Le mot : « Avant de couper, on regarde. Avant d'avancer, on sécurise. »","Le_mot_25jan"],
+["2027-01-27","09:00","materiel","idee","instagram,facebook","Abatteuse Ponsse Scorpion : un chantier en 20 secondes","Vidéo en accéléré sur trépied"],
+["2027-01-27","08:00","evenement","pret","instagram,facebook","Le mot : « Des racines solides depuis 1985. »","Le_mot_27jan"],
+["2027-01-28","09:00","evenement","idee","facebook,instagram,linkedin","Mon parcours : de manœuvre à chef d'équipe","Interview filmée de 1 minute"],
+["2027-01-29","09:00","recrutement","idee","linkedin","Conducteur de travaux : construisez avec nous l'agence de demain","Fourchette de salaire, avantages, agence"],
+["2027-01-29","17:00","evenement","pret","instagram,facebook","Le mot : « Fin janvier : un mois de chantiers bien rempli. Merci à tous ! »","Le_mot_29jan"]
+];
+function importCal(){
+  let n=0;
+  CAL.forEach((c,i)=>{
+    const id="cal-"+c[0]+"-"+i;
+    if(S.posts.some(p=>p.id===id)) return;
+    const reseaux=c[4].split(",");
+    const textes={};
+    reseaux.forEach(r=>textes[r]=c[5]);
+    S.posts.push({id,titre:c[5].slice(0,90),date:c[0],heure:c[1],rub:c[2],statut:c[3],reseaux,visuel:c[6],textes});
+    n++;
+  });
+  save(); render();
+  document.getElementById("btnImport").textContent="Importé : "+n+" nouvelle(s)";
+}
+function render(){
+  renderDash(); renderPlan(); renderBoard(); renderVeille(); renderFormats(); renderMedia(); renderAnticip();
+}
+document.getElementById("btnAction").onclick=()=>{
+  const titre=prompt("Action à lancer");
+  if(!titre) return;
+  const cat=prompt("Catégorie (Confiance, Recrutement, Notoriété, Organisation…)","Notoriété")||"";
+  const echeance=prompt("Échéance (ex. Sous 2 semaines)","Sous 2 semaines")||"";
+  const pourquoi=prompt("Pourquoi ? (facultatif)","")||"";
+  S.actions.unshift({id:uid(),titre,cat,echeance,statut:"a-faire",pourquoi});
+  save(); render();
+};
+document.getElementById("btnVeille").onclick=()=>{
+  const sujet=prompt("Sujet à surveiller");
+  if(!sujet) return;
+  const source=prompt("Où le suivre ? (site, page, compte)","")||"";
+  const frequence=prompt("Fréquence (Chaque semaine, Chaque mois)","Chaque semaine")||"";
+  const action=prompt("Quelle action si ça change ?","")||"";
+  S.veille.unshift({id:uid(),sujet,source,frequence,dernier:"",action});
+  save(); render();
+};
+document.getElementById("btnImport").onclick=importCal;
+render();
+let brand="te";
+function setBrand(b){
+  brand=b;
+  document.querySelectorAll(".brand-btn").forEach(x=>x.classList.toggle("on",x.dataset.brand===b));
+  const esc=b==="escape";
+  document.querySelector("main:not(#escapeView)").style.display = esc?"none":"";
+  document.getElementById("escapeView").style.display = esc?"":"none";
+  document.getElementById("nav").style.display = esc?"none":"";
+  document.getElementById("btnNew").style.display = esc?"none":"";
+  document.getElementById("brandName").textContent = esc?"ESCAPE":"STUDIO";
+  document.getElementById("lockup").style.display = esc?"none":"";
+}
+document.querySelectorAll(".brand-btn").forEach(x=>x.onclick=()=>setBrand(x.dataset.brand));
+show("dash");
+connect();
+</script>
+</body>
+</html>
